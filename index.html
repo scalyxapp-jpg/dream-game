@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dream Game — describe it, play it, share it</title>
+    <meta
+      name="description"
+      content="Describe a game in one sentence. Pollinations writes a real browser game you can play and share."
+    />
+    <meta property="og:title" content="Dream Game" />
+    <meta
+      property="og:description"
+      content="Describe a game and get a playable one, written by Pollinations models."
+    />
+    <meta name="theme-color" content="#0a0d18" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://gen.pollinations.ai" crossorigin />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">✦</span>
+        <div>
+          <h1>Dream Game</h1>
+          <p class="tagline">Describe it. Play it. Pass it on.</p>
+        </div>
+      </div>
+      <div class="connect">
+        <button type="button" id="connect-button" class="ghost">
+          Connect Pollinations
+        </button>
+        <button type="button" id="disconnect-button" class="ghost" hidden>
+          Disconnect
+        </button>
+        <p class="hint" id="key-state" aria-live="polite">
+          Sign in to spend your own Pollen. No key is stored on our site.
+        </p>
+      </div>
+    </header>
+
+    <div class="device-panel" id="device-panel" hidden>
+      <h2>Connect with Pollinations</h2>
+      <ol>
+        <li>
+          Open
+          <a id="device-link" href="#" target="_blank" rel="noopener"
+            >the approval page</a
+          >
+        </li>
+        <li>Sign in and enter this code: <strong id="device-code"></strong></li>
+      </ol>
+      <p class="status" id="device-status" role="status" aria-live="polite">
+        Waiting for your approval…
+      </p>
+      <button type="button" id="device-cancel" class="ghost">Cancel</button>
+    </div>
+
+    <main>
+      <section class="composer panel" aria-labelledby="compose-title">
+        <h2 id="compose-title">What's your game?</h2>
+        <p class="lede">
+          One sentence is enough. A Pollinations text model writes the whole
+          game as a self-contained canvas document; it runs here in a sandbox.
+        </p>
+        <form id="dream-form">
+          <label for="description">Your game in one sentence</label>
+          <textarea
+            id="description"
+            rows="3"
+            maxlength="400"
+            required
+            placeholder="A little rocket dodges asteroids and collects coins, with a score and three lives"
+          ></textarea>
+          <div class="examples" id="examples" aria-label="Example ideas"></div>
+          <label class="check">
+            <input type="checkbox" id="with-art" />
+            Add generated cover art
+            <span class="muted">(one extra Pollinations image request)</span>
+          </label>
+          <button type="submit" id="generate-button" class="primary">
+            Dream it up
+          </button>
+        </form>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="stage panel" aria-labelledby="game-title">
+        <div class="stage-head">
+          <div>
+            <h2 id="game-title">Star Catch</h2>
+            <p class="controls" id="game-controls">
+              Move: arrows / A,D / mouse · Space: start · R: restart
+            </p>
+          </div>
+          <span class="pill" id="game-badge">Offline sample</span>
+        </div>
+        <div class="cover-wrap" id="cover-wrap" hidden>
+          <img id="cover" alt="Generated cover art" />
+        </div>
+        <div class="frame-wrap">
+          <iframe
+            id="game-frame"
+            title="Playable game"
+            sandbox="allow-scripts"
+            allow="autoplay"
+          ></iframe>
+        </div>
+        <div class="actions">
+          <button type="button" id="restart-button" class="ghost">
+            Restart game
+          </button>
+          <button type="button" id="share-button" class="ghost" disabled>
+            Copy share link
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Words and art by <a href="https://pollinations.ai">Pollinations</a>.
+        Your key stays in this tab; every request is paid from your balance.
+      </p>
+      <a
+        href="https://pollinations.ai/?ref=badge"
+        target="_blank"
+        rel="noopener"
+      >
+        <img
+          src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg"
+          alt="Made with pollinations.ai"
+        />
+      </a>
+    </footer>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
